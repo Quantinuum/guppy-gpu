@@ -85,7 +85,7 @@ class ConstGpuModule(val.ExtensionValue):
             "module_filename": self.gpu_file,
             "config_filename": self.gpu_config,
         }
-        return val.Extension(name, typ=ty, val=payload, extensions=["tket.gpu"])
+        return val.Extension(name, typ=ty, val=payload)
 
     def __str__(self) -> str:
         return (
