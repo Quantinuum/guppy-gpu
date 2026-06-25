@@ -46,6 +46,40 @@ T = TypeVar("T")
 P = ParamSpec("P")
 
 
+def register_type_member(ty_id: DefId, name: str, member_id: DefId) -> None:
+    register = getattr(DEF_STORE, "register_type_member", None)
+    if register is None:
+        register = DEF_STORE.register_impl
+    register(ty_id, name, member_id)
+
+
+def custom_function_def(
+    id: DefId,
+    name: str,
+    defined_at: ast.AST | None,
+    ty: FunctionType,
+    call_checker: DefaultCallChecker,
+    call_compiler: CustomInoutCallCompiler,
+    higher_order_value: bool,
+    higher_order_func_id: GlobalConstId,
+    has_signature: bool,
+) -> CustomFunctionDef:
+    kwargs = {
+        "id": id,
+        "name": name,
+        "defined_at": defined_at,
+        "ty": ty,
+        "call_checker": call_checker,
+        "call_compiler": call_compiler,
+        "higher_order_value": higher_order_value,
+        "higher_order_func_id": higher_order_func_id,
+        "has_signature": has_signature,
+        "has_var_args": False,
+    }
+    params = inspect.signature(CustomFunctionDef).parameters
+    return CustomFunctionDef(**{key: value for key, value in kwargs.items() if key in params})
+
+
 def get_calling_frame() -> FrameType:
     """Finds the first frame that called this function outside the compiler modules."""
     frame = inspect.currentframe()
@@ -105,7 +139,7 @@ def ext_module_decorator(
             DEF_STORE.register_def(ext_module, get_calling_frame())
             for val in cls.__dict__.values():
                 if isinstance(val, GuppyDefinition):
-                    DEF_STORE.register_impl(ext_module.id, val.wrapped.name, val.id)
+                    register_type_member(ext_module.id, val.wrapped.name, val.id)
             # Add a constructor to the class
             if init_arg:
                 init_fn_ty = FunctionType(
@@ -120,7 +154,7 @@ def ext_module_decorator(
             else:
                 init_fn_ty = FunctionType([], ext_module_ty)
 
-            call_method = CustomFunctionDef(
+            call_method = custom_function_def(
                 DefId.fresh(),
                 "__new__",
                 None,
@@ -131,7 +165,7 @@ def ext_module_decorator(
                 GlobalConstId.fresh(f"{cls.__name__}.__new__"),
                 True,
             )
-            discard = CustomFunctionDef(
+            discard = custom_function_def(
                 DefId.fresh(),
                 "discard",
                 None,
@@ -143,9 +177,9 @@ def ext_module_decorator(
                 True,
             )
             DEF_STORE.register_def(call_method, get_calling_frame())
-            DEF_STORE.register_impl(ext_module.id, "__new__", call_method.id)
+            register_type_member(ext_module.id, "__new__", call_method.id)
             DEF_STORE.register_def(discard, get_calling_frame())
-            DEF_STORE.register_impl(ext_module.id, "discard", discard.id)
+            register_type_member(ext_module.id, "discard", discard.id)
 
             return GuppyDefinition(ext_module)
 

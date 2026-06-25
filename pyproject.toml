@@ -1,6 +1,6 @@
 [project]
 name = "guppy-gpu"
-version = "0.1.1"
+version = "0.1.2"
 description = "Guppy library for real-time GPU decoding on Quantinuum hardware."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -13,17 +13,17 @@ maintainers = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "guppylang-internals>=0.25.0",
-    "guppylang>=0.21.4",
-    "hugr~=0.15.0",
-    "tket-exts>=0.11.0",
+    "guppylang-internals>=0.24.0,<1.0.0a0",
+    "guppylang>=0.21.4,<1.0.0a0",
+    "hugr>=0.13.1,<0.17",
+    "tket-exts>=0.11.0,<0.13",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8.4.2"]
 
 [build-system]
-requires = ["uv_build>=0.9.7,<0.10.0"]
+requires = ["uv_build>=0.9.7,<0.11.0"]
 build-backend = "uv_build"
 
 [tool.deptry]
