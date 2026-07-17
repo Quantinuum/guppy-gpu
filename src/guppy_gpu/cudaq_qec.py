@@ -107,7 +107,7 @@ class Decoder:
 
 @guppy
 @no_type_check
-def pack_int(N: nat @ comptime, data: "array[bool, N]" @ owned) -> int:
+def pack_int(N: nat @ comptime, data: "array[bool, N]" @ owned) -> int:  # noqa: F821
     """Pack a bool array into an integer (big-endian)."""
     if N > 64:
         panic("Invalid array size for decoder")
@@ -121,6 +121,6 @@ def pack_int(N: nat @ comptime, data: "array[bool, N]" @ owned) -> int:
 
 @guppy
 @no_type_check
-def unpack_int(data: int, N: nat @ comptime) -> "array[bool, N]":
+def unpack_int(data: int, N: nat @ comptime) -> "array[bool, N]":  # noqa: F821
     """Unpack an integer (assuming big-endian) into a bool array of size N."""
     return array(bool(1 & (data >> (N - n - 1))) for n in range(N))

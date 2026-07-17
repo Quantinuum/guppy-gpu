@@ -15,7 +15,7 @@ from guppylang_internals.definition.custom import (
 )
 from guppylang_internals.definition.ty import OpaqueTypeDef
 from guppylang_internals.dummy_decorator import _dummy_custom_decorator, sphinx_running
-from guppylang_internals.engine import DEF_STORE, ENGINE
+from guppylang_internals.engine import DEF_STORE
 from guppylang_internals.tys.ty import (
     FuncInput,
     FunctionType,
@@ -33,7 +33,6 @@ from guppy_gpu.compiler import (
 from guppy_gpu.definition import (
     GpuModuleTypeDef,
     RawGpuFunctionDef,
-    QSYSTEM_GPU_EXTENSION,
 )
 
 if TYPE_CHECKING:
@@ -77,7 +76,9 @@ def custom_function_def(
         "has_var_args": False,
     }
     params = inspect.signature(CustomFunctionDef).parameters
-    return CustomFunctionDef(**{key: value for key, value in kwargs.items() if key in params})
+    return CustomFunctionDef(
+        **{key: value for key, value in kwargs.items() if key in params}
+    )
 
 
 def get_calling_frame() -> FrameType:
