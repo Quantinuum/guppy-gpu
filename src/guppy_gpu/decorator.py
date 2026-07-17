@@ -123,8 +123,6 @@ def ext_module_decorator(
         filename: str, module: str | None
     ) -> Callable[[builtins.type[T]], GuppyDefinition]:
         def dec(cls: builtins.type[T]) -> GuppyDefinition:
-            ENGINE.register_extension(QSYSTEM_GPU_EXTENSION)
-
             # N.B. Only one module per file and vice-versa
             ext_module = type_def(
                 DefId.fresh(),
