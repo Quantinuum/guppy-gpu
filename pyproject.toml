@@ -11,16 +11,19 @@ authors = [
 maintainers = [
     { name = "Kartik Singhal", email = "kartik.singhal@quantinuum.com" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
-    "guppylang-internals>=0.24.0,<1.0.0a0",
-    "guppylang>=0.21.4,<1.0.0a0",
-    "hugr>=0.13.1,<0.17",
-    "tket-exts>=0.11.0,<0.13",
+    "guppylang-internals~=1.0.0rc1",
+    "guppylang~=1.0.0rc1",
+    "hugr~=0.18.0",
+    "tket-exts~=0.14.0",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8.4.2"]
+
+[tool.uv]
+prerelease = "allow"
 
 [build-system]
 requires = ["uv_build>=0.9.7,<0.11.0"]
